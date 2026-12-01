@@ -174,14 +174,14 @@ TEST_CASE("ECG: lei de Einthoven e polaridades esperadas", "[ecg]") {
     maxErr = std::max<double>(maxErr, std::abs(e[LeadI] + e[LeadIII] - e[LeadII]));
     maxAvrSum = std::max<double>(maxAvrSum, std::abs(e[LeadAVR] + e[LeadAVL] + e[LeadAVF]));
   }
-  CHECK(maxErr < 1e-4);      // I + III = II
-  CHECK(maxAvrSum < 1e-4);   // aVR + aVL + aVF = 0
-  CHECK(maxII > 0.6);        // R positiva em DII
+  CHECK(maxErr < 1e-4);     // I + III = II
+  CHECK(maxAvrSum < 1e-4);  // aVR + aVL + aVF = 0
+  CHECK(maxII > 0.6);       // R positiva em DII
   CHECK(maxII < 2.0);
-  CHECK(minAvr < -0.4);      // aVR predominantemente negativa
-  CHECK(minV1 < -0.5);       // onda S profunda em V1
-  CHECK(maxV5 > 0.8);        // R alta em V5
-  CHECK(minII > -0.3);       // sem inversões grandes em DII
+  CHECK(minAvr < -0.4);  // aVR predominantemente negativa
+  CHECK(minV1 < -0.5);   // onda S profunda em V1
+  CHECK(maxV5 > 0.8);    // R alta em V5
+  CHECK(minII > -0.3);   // sem inversões grandes em DII
 }
 
 TEST_CASE("BAV de 1º grau: PR prolongado e todos os P conduzem", "[ritmo]") {

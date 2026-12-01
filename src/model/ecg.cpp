@@ -31,16 +31,20 @@ constexpr Dir kPrecordial[6] = {
 };
 constexpr double kPrecordialGain = 2.4;  // eletrodos precordiais estão mais próximos do coração
 
-double dot(const Dir& d, double x, double y, double z) { return d.x * x + d.y * y + d.z * z; }
+double dot(const Dir& d, double x, double y, double z) {
+  return d.x * x + d.y * y + d.z * z;
+}
 }  // namespace
 
 const char* leadName(int lead) {
-  static constexpr const char* kNames[kLeadCount] = {"I",   "II", "III", "aVR", "aVL", "aVF",
-                                                     "V1",  "V2", "V3",  "V4",  "V5",  "V6"};
+  static constexpr const char* kNames[kLeadCount] = {"I",  "II", "III", "aVR", "aVL", "aVF",
+                                                     "V1", "V2", "V3",  "V4",  "V5",  "V6"};
   return kNames[std::clamp(lead, 0, kLeadCount - 1)];
 }
 
-EcgSynthesizer::EcgSynthesizer(std::uint64_t seed) : rng_(seed) { reset(Rhythm::Sinus); }
+EcgSynthesizer::EcgSynthesizer(std::uint64_t seed) : rng_(seed) {
+  reset(Rhythm::Sinus);
+}
 
 void EcgSynthesizer::reset(Rhythm rhythm) {
   rhythm_ = rhythm;
@@ -50,8 +54,12 @@ void EcgSynthesizer::reset(Rhythm rhythm) {
   for (double& p : phase_) p = uni(rng_);
 }
 
-void EcgSynthesizer::addAtrialEvent(const AtrialEvent& e) { atrial_.push_back(e); }
-void EcgSynthesizer::addVentricularEvent(const VentricularEvent& e) { ventricular_.push_back(e); }
+void EcgSynthesizer::addAtrialEvent(const AtrialEvent& e) {
+  atrial_.push_back(e);
+}
+void EcgSynthesizer::addVentricularEvent(const VentricularEvent& e) {
+  ventricular_.push_back(e);
+}
 
 EcgSynthesizer::Vec3 EcgSynthesizer::dipole(double t) {
   Vec3 p;
@@ -80,9 +88,9 @@ EcgSynthesizer::Vec3 EcgSynthesizer::dipole(double t) {
     if (!v.wide) {
       const double s = v.qrsDuration / 0.09;
       const double q = dt / s;
-      add(0.15 * gauss(q, 0.012, 0.007), -0.40, -0.10, 0.60);   // ativação septal (r em V1 / q em V6)
-      add(1.30 * gauss(q, 0.036, 0.011), 0.55, -0.65, -0.30);   // parede livre do VE
-      add(0.25 * gauss(q, 0.060, 0.010), -0.40, 0.30, -0.50);   // região basal posterior (S)
+      add(0.15 * gauss(q, 0.012, 0.007), -0.40, -0.10, 0.60);  // ativação septal (r em V1 / q em V6)
+      add(1.30 * gauss(q, 0.036, 0.011), 0.55, -0.65, -0.30);  // parede livre do VE
+      add(0.25 * gauss(q, 0.060, 0.010), -0.40, 0.30, -0.50);  // região basal posterior (S)
       const double qt = 0.40 * std::sqrt(std::clamp(v.rr, 0.3, 1.5));
       add(0.45 * gauss(dt, 0.78 * qt, 0.034), 0.45, -0.45, 0.25);  // onda T concordante
     } else {
@@ -133,8 +141,7 @@ EcgFrame EcgSynthesizer::sample(double t) {
   f[LeadAVL] = static_cast<float>((i - iii) / 2.0);
   f[LeadAVF] = static_cast<float>((ii + iii) / 2.0);
   for (int k = 0; k < 6; ++k) {
-    f[static_cast<std::size_t>(LeadV1 + k)] =
-        static_cast<float>(kPrecordialGain * dot(kPrecordial[k], p.x, p.y, p.z));
+    f[static_cast<std::size_t>(LeadV1 + k)] = static_cast<float>(kPrecordialGain * dot(kPrecordial[k], p.x, p.y, p.z));
   }
   return f;
 }

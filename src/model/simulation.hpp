@@ -12,8 +12,8 @@
 
 namespace cardiac {
 
-constexpr double kStepDt = 0.0005;   // passo de integração (s)
-constexpr int kSampleEvery = 4;      // 1 amostra de histórico a cada 4 passos = 2 ms
+constexpr double kStepDt = 0.0005;  // passo de integração (s)
+constexpr int kSampleEvery = 4;     // 1 amostra de histórico a cada 4 passos = 2 ms
 constexpr double kSampleDt = kStepDt * kSampleEvery;
 
 // Uma amostra do histórico (para ECG, curvas de pressão e alças P-V).
@@ -40,7 +40,10 @@ class History {
   std::size_t oldest() const { return count_ < data_.size() ? 0 : head_; }
   const Sample& at(std::size_t i) const { return data_[(oldest() + i) % data_.size()]; }
   const Sample* raw() const { return data_.data(); }
-  void clear() { head_ = 0; count_ = 0; }
+  void clear() {
+    head_ = 0;
+    count_ = 0;
+  }
 
  private:
   std::vector<Sample> data_;
@@ -50,17 +53,17 @@ class History {
 
 // Indicadores clínicos derivados.
 struct Vitals {
-  double heartRate = 0;         // bpm (frequência ventricular)
+  double heartRate = 0;                                  // bpm (frequência ventricular)
   double systolic = 0, diastolic = 0, meanArterial = 0;  // mmHg
-  double cardiacOutput = 0;     // L/min
-  double strokeVolume = 0;      // mL (volume efetivamente lançado na aorta por batimento)
-  double ejectionFraction = 0;  // %
-  double edv = 0, esv = 0;      // mL
-  double cvp = 0;               // pressão venosa central, mmHg
-  double meanPap = 0;           // pressão média da artéria pulmonar, mmHg
-  double meanLap = 0;           // pressão média do átrio esquerdo, mmHg
-  double prInterval = 0;        // s (0 se não aplicável)
-  double qrsDuration = 0;       // s
+  double cardiacOutput = 0;                              // L/min
+  double strokeVolume = 0;                               // mL (volume efetivamente lançado na aorta por batimento)
+  double ejectionFraction = 0;                           // %
+  double edv = 0, esv = 0;                               // mL
+  double cvp = 0;                                        // pressão venosa central, mmHg
+  double meanPap = 0;                                    // pressão média da artéria pulmonar, mmHg
+  double meanLap = 0;                                    // pressão média do átrio esquerdo, mmHg
+  double prInterval = 0;                                 // s (0 se não aplicável)
+  double qrsDuration = 0;                                // s
   bool circulatoryArrest = false;
 };
 

@@ -8,16 +8,16 @@ namespace cardiac {
 
 // Ritmos cardíacos disponíveis como predefinição.
 enum class Rhythm : int {
-  Sinus,                   // ritmo sinusal normal
-  SinusTachycardia,        // taquicardia sinusal
-  SinusBradycardia,        // bradicardia sinusal
-  AtrialFibrillation,      // fibrilação atrial (FA)
-  VentricularTachycardia,  // taquicardia ventricular (TV)
-  VentricularFibrillation, // fibrilação ventricular (FV)
-  AvBlock1,                // bloqueio atrioventricular de 1º grau
-  AvBlock2Type1,           // BAV de 2º grau tipo I (Wenckebach / Mobitz I)
-  AvBlock2Type2,           // BAV de 2º grau tipo II (Mobitz II)
-  AvBlock3,                // BAV de 3º grau (total)
+  Sinus,                    // ritmo sinusal normal
+  SinusTachycardia,         // taquicardia sinusal
+  SinusBradycardia,         // bradicardia sinusal
+  AtrialFibrillation,       // fibrilação atrial (FA)
+  VentricularTachycardia,   // taquicardia ventricular (TV)
+  VentricularFibrillation,  // fibrilação ventricular (FV)
+  AvBlock1,                 // bloqueio atrioventricular de 1º grau
+  AvBlock2Type1,            // BAV de 2º grau tipo I (Wenckebach / Mobitz I)
+  AvBlock2Type2,            // BAV de 2º grau tipo II (Mobitz II)
+  AvBlock3,                 // BAV de 3º grau (total)
   Count
 };
 
@@ -27,12 +27,12 @@ enum class Valve : int { Mitral, Aortic, Tricuspid, Pulmonary, Count };
 // Doenças valvares disponíveis como predefinição.
 enum class ValveCondition : int {
   Normal,
-  AorticStenosis,         // estenose aórtica
-  AorticRegurgitation,    // insuficiência aórtica
-  MitralStenosis,         // estenose mitral
-  MitralRegurgitation,    // insuficiência mitral
-  TricuspidRegurgitation, // insuficiência tricúspide
-  PulmonaryStenosis,      // estenose pulmonar
+  AorticStenosis,          // estenose aórtica
+  AorticRegurgitation,     // insuficiência aórtica
+  MitralStenosis,          // estenose mitral
+  MitralRegurgitation,     // insuficiência mitral
+  TricuspidRegurgitation,  // insuficiência tricúspide
+  PulmonaryStenosis,       // estenose pulmonar
   Count
 };
 

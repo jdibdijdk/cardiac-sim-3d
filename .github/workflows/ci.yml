@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  format:
+    name: Formatação (clang-format)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifica o formato
+        run: |
+          sudo apt-get update && sudo apt-get install -y clang-format
+          find src tests tools \( -name '*.cpp' -o -name '*.hpp' \) | xargs clang-format --dry-run -Werror
+
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configura
+        run: cmake --preset windows-msvc
+      - name: Compila
+        run: cmake --build --preset windows-msvc
+      - name: Testes
+        run: ctest --preset windows-msvc
+      - name: Publica o executável
+        uses: actions/upload-artifact@v4
+        with:
+          name: cardiac-sim-windows
+          path: build/windows-msvc/src/Release/cardiac_sim.exe
+
+  linux:
+    name: Linux (GCC)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libsdl2-dev libgl-dev xvfb libgl1-mesa-dri mesa-vulkan-drivers
+      - name: Configura
+        run: cmake --preset linux-release -DCARDIAC_WARNINGS_AS_ERRORS=ON
+      - name: Compila
+        run: cmake --build --preset linux-release
+      - name: Testes
+        run: ctest --preset linux-release
+      - name: Captura de verificação (renderização por software)
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1600x950x24" \
+            ./build/linux-release/src/cardiac_sim --screenshot smoke.png --seconds 2 --clip --mesh-cell 0.14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-linux
+          path: smoke.png

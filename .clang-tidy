@@ -1,0 +1,16 @@
+# Análise estática do clang-tidy. Habilite com -DCARDIAC_ENABLE_CLANG_TIDY=ON.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  performance-*,
+  -performance-avoid-endl,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-loop-convert,
+  readability-container-size-empty,
+  readability-redundant-smartptr-get,
+  clang-analyzer-*
+HeaderFilterRegex: '.*/src/.*'
+WarningsAsErrors: ''

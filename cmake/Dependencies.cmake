@@ -67,7 +67,6 @@ if(CARDIAC_BUILD_APP)
   target_include_directories(imgui_sdl2_gl3 SYSTEM PUBLIC
     ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends ${implot_SOURCE_DIR})
   target_link_libraries(imgui_sdl2_gl3 PUBLIC ${CARDIAC_SDL2_TARGET})
-  target_compile_definitions(imgui_sdl2_gl3 PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS)
 
   add_library(stb_image_write INTERFACE)
   target_include_directories(stb_image_write SYSTEM INTERFACE third_party/stb)

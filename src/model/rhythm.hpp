@@ -18,9 +18,9 @@ struct AtrialEvent {
 // Despolarização ventricular (complexo QRS).
 struct VentricularEvent {
   double time = 0.0;
-  bool wide = false;         // origem ventricular (QRS largo, T discordante)
-  double qrsDuration = 0.09; // s
-  double rr = 0.8;           // intervalo desde o evento ventricular anterior (s)
+  bool wide = false;          // origem ventricular (QRS largo, T discordante)
+  double qrsDuration = 0.09;  // s
+  double rr = 0.8;            // intervalo desde o evento ventricular anterior (s)
 };
 
 // Produz a sequência de eventos de ativação para o ritmo escolhido. O gerador

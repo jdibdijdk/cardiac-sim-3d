@@ -17,8 +17,7 @@ double chamberPressure(const Chamber& c, double V, double e, double eesScale) {
   } else {
     const double a = c.lambda * x;
     // Acima de a = 6 a curva continua linear: evita overflow e representa o pericárdio.
-    passive = (a < 6.0) ? c.P0 * (std::exp(a) - 1.0)
-                        : c.P0 * (std::exp(6.0) - 1.0 + std::exp(6.0) * (a - 6.0));
+    passive = (a < 6.0) ? c.P0 * (std::exp(a) - 1.0) : c.P0 * (std::exp(6.0) - 1.0 + std::exp(6.0) * (a - 6.0));
   }
   return e * c.Ees * eesScale * x + (1.0 - e) * passive;
 }
@@ -32,7 +31,9 @@ double activationShape(double tau, double rise, double fall) {
   return 0.0;
 }
 
-HemodynamicModel::HemodynamicModel() { reset(); }
+HemodynamicModel::HemodynamicModel() {
+  reset();
+}
 
 void HemodynamicModel::reset() {
   const auto& p = p_;
@@ -95,10 +96,10 @@ HemoState HemodynamicModel::derivative(const HemoState& s, const ChamberDrive& d
   double dQav = 0.0, dQpv = 0.0;
   if (s.Qav > 0.0 || dPa > 0.0) dQav = (dPa - (p.Rav + p.Zao) * s.Qav - Kav * s.Qav * s.Qav) / p.Lav;
   if (s.Qpv > 0.0 || dPp > 0.0) dQpv = (dPp - (p.Rpvv + p.Zpa) * s.Qpv - Kpv * s.Qpv * s.Qpv) / p.Lpv;
-  const double leakAo = (Pao > Plv) ? (Pao - Plv) * 3.5 * rgAv : 0.0;   // Ao -> VE
-  const double leakPa = (Ppa > Prv) ? (Ppa - Prv) * 3.5 * rgPv : 0.0;   // AP -> VD
-  const double Qao = s.Qav - leakAo;   // fluxo líquido VE -> aorta
-  const double Qpa = s.Qpv - leakPa;   // fluxo líquido VD -> artéria pulmonar
+  const double leakAo = (Pao > Plv) ? (Pao - Plv) * 3.5 * rgAv : 0.0;  // Ao -> VE
+  const double leakPa = (Ppa > Prv) ? (Ppa - Prv) * 3.5 * rgPv : 0.0;  // AP -> VD
+  const double Qao = s.Qav - leakAo;                                   // fluxo líquido VE -> aorta
+  const double Qpa = s.Qpv - leakPa;                                   // fluxo líquido VD -> artéria pulmonar
 
   // Circulações
   const double Qsys = (Pao - Psv) / (p.Rsys * afterload_);
@@ -119,11 +120,26 @@ HemoState HemodynamicModel::derivative(const HemoState& s, const ChamberDrive& d
   ds.Qpv = dQpv;
 
   if (out) {
-    out->Pla = Pla; out->Plv = Plv; out->Pao = Pao + p.Zao * s.Qav; out->Psv = Psv;
-    out->Pra = Pra; out->Prv = Prv; out->Ppa = Ppa + p.Zpa * s.Qpv; out->Ppv = Ppv;
-    out->Vla = s.Vla; out->Vlv = s.Vlv; out->Vra = s.Vra; out->Vrv = s.Vrv;
-    out->Qmv = Qmv; out->Qav = Qao; out->Qtv = Qtv; out->Qpv = Qpa;
-    out->Qsys = Qsys; out->Qpul = Qpul;
+    out->Pla = Pla;
+    out->Plv = Plv;
+    out->Pao = Pao + p.Zao * s.Qav;
+    out->Psv = Psv;
+    out->Pra = Pra;
+    out->Prv = Prv;
+    out->Ppa = Ppa + p.Zpa * s.Qpv;
+    out->Ppv = Ppv;
+    out->Vla = s.Vla;
+    out->Vlv = s.Vlv;
+    out->Vra = s.Vra;
+    out->Vrv = s.Vrv;
+    out->Qmv = Qmv;
+    out->Qav = Qao;
+    out->Qtv = Qtv;
+    out->Qpv = Qpa;
+    out->Qsys = Qsys;
+    out->Qpul = Qpul;
+    out->Qvr = Qvr;
+    out->Qpvr = Qpvr;
   }
   return ds;
 }
@@ -137,9 +153,14 @@ HemoSnapshot HemodynamicModel::snapshot(const ChamberDrive& drive) const {
 void HemodynamicModel::step(double dt, const ChamberDrive& drive) {
   auto axpy = [](const HemoState& a, const HemoState& k, double h) {
     HemoState r{};
-    r.Vla = a.Vla + h * k.Vla; r.Vlv = a.Vlv + h * k.Vlv; r.Vao = a.Vao + h * k.Vao;
-    r.Vsv = a.Vsv + h * k.Vsv; r.Vra = a.Vra + h * k.Vra; r.Vrv = a.Vrv + h * k.Vrv;
-    r.Vpa = a.Vpa + h * k.Vpa; r.Vpv = a.Vpv + h * k.Vpv;
+    r.Vla = a.Vla + h * k.Vla;
+    r.Vlv = a.Vlv + h * k.Vlv;
+    r.Vao = a.Vao + h * k.Vao;
+    r.Vsv = a.Vsv + h * k.Vsv;
+    r.Vra = a.Vra + h * k.Vra;
+    r.Vrv = a.Vrv + h * k.Vrv;
+    r.Vpa = a.Vpa + h * k.Vpa;
+    r.Vpv = a.Vpv + h * k.Vpv;
     r.Qav = std::max(0.0, a.Qav + h * k.Qav);
     r.Qpv = std::max(0.0, a.Qpv + h * k.Qpv);
     return r;

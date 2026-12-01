@@ -7,10 +7,10 @@ namespace cardiac {
 
 namespace {
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kRefractory = 0.25;      // período refratário ventricular mínimo (s)
-constexpr double kNarrowQrs = 0.09;       // s
-constexpr double kWideQrs = 0.15;         // s
-constexpr double kEscapeRate = 38.0;      // bpm, escape ventricular no BAV total
+constexpr double kRefractory = 0.25;             // período refratário ventricular mínimo (s)
+constexpr double kNarrowQrs = 0.09;              // s
+constexpr double kWideQrs = 0.15;                // s
+constexpr double kEscapeRate = 38.0;             // bpm, escape ventricular no BAV total
 constexpr double kDissociatedAtrialRate = 75.0;  // bpm, átrios independentes na TV
 }  // namespace
 

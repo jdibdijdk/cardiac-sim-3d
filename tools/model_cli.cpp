@@ -28,16 +28,27 @@ int main(int argc, char** argv) {
       }
       return argv[++i];
     };
-    if (!std::strcmp(argv[i], "--rhythm")) p.rhythm = static_cast<Rhythm>(std::atoi(next("--rhythm")));
-    else if (!std::strcmp(argv[i], "--rate")) { p.rate = std::atof(next("--rate")); rateGiven = true; }
-    else if (!std::strcmp(argv[i], "--valve")) p.valve = static_cast<ValveCondition>(std::atoi(next("--valve")));
-    else if (!std::strcmp(argv[i], "--severity")) p.valveSeverity = std::atof(next("--severity"));
-    else if (!std::strcmp(argv[i], "--contractility")) p.contractility = std::atof(next("--contractility"));
-    else if (!std::strcmp(argv[i], "--preload")) p.preload = std::atof(next("--preload"));
-    else if (!std::strcmp(argv[i], "--afterload")) p.afterload = std::atof(next("--afterload"));
-    else if (!std::strcmp(argv[i], "--seconds")) seconds = std::atof(next("--seconds"));
-    else if (!std::strcmp(argv[i], "--csv")) csv = next("--csv");
-    else if (!std::strcmp(argv[i], "--set")) overrides.emplace_back(next("--set"));
+    if (!std::strcmp(argv[i], "--rhythm"))
+      p.rhythm = static_cast<Rhythm>(std::atoi(next("--rhythm")));
+    else if (!std::strcmp(argv[i], "--rate")) {
+      p.rate = std::atof(next("--rate"));
+      rateGiven = true;
+    } else if (!std::strcmp(argv[i], "--valve"))
+      p.valve = static_cast<ValveCondition>(std::atoi(next("--valve")));
+    else if (!std::strcmp(argv[i], "--severity"))
+      p.valveSeverity = std::atof(next("--severity"));
+    else if (!std::strcmp(argv[i], "--contractility"))
+      p.contractility = std::atof(next("--contractility"));
+    else if (!std::strcmp(argv[i], "--preload"))
+      p.preload = std::atof(next("--preload"));
+    else if (!std::strcmp(argv[i], "--afterload"))
+      p.afterload = std::atof(next("--afterload"));
+    else if (!std::strcmp(argv[i], "--seconds"))
+      seconds = std::atof(next("--seconds"));
+    else if (!std::strcmp(argv[i], "--csv"))
+      csv = next("--csv");
+    else if (!std::strcmp(argv[i], "--set"))
+      overrides.emplace_back(next("--set"));
     else {
       std::fprintf(stderr, "Argumento desconhecido: %s\n", argv[i]);
       return 2;
@@ -53,29 +64,39 @@ int main(int argc, char** argv) {
     if (eq == std::string::npos) continue;
     const std::string k = kv.substr(0, eq);
     const double val = std::atof(kv.c_str() + eq + 1);
-    struct Entry { const char* name; double* ref; };
+    struct Entry {
+      const char* name;
+      double* ref;
+    };
     const Entry table[] = {
-        {"lv.ees", &hp.lv.Ees}, {"lv.v0", &hp.lv.V0}, {"lv.p0", &hp.lv.P0}, {"lv.lambda", &hp.lv.lambda},
-        {"rv.ees", &hp.rv.Ees}, {"rv.v0", &hp.rv.V0}, {"rv.p0", &hp.rv.P0}, {"rv.lambda", &hp.rv.lambda},
+        {"lv.ees", &hp.lv.Ees}, {"lv.v0", &hp.lv.V0}, {"lv.p0", &hp.lv.P0},   {"lv.lambda", &hp.lv.lambda},
+        {"rv.ees", &hp.rv.Ees}, {"rv.v0", &hp.rv.V0}, {"rv.p0", &hp.rv.P0},   {"rv.lambda", &hp.rv.lambda},
         {"la.ees", &hp.la.Ees}, {"la.p0", &hp.la.P0}, {"ra.ees", &hp.ra.Ees}, {"ra.p0", &hp.ra.P0},
-        {"cao", &hp.Cao}, {"csv", &hp.Csv}, {"cpa", &hp.Cpa}, {"cpv", &hp.Cpv}, {"vusv", &hp.Vu_sv},
-        {"rsys", &hp.Rsys}, {"rsv", &hp.Rsv}, {"rpul", &hp.Rpul}, {"rpv", &hp.Rpv}, {"rmv", &hp.Rmv},
-        {"rtv", &hp.Rtv}, {"vstress", &hp.venousStressed}, {"zao", &hp.Zao}, {"zpa", &hp.Zpa}, {"lav", &hp.Lav}, {"lpv", &hp.Lpv}};
+        {"cao", &hp.Cao},       {"csv", &hp.Csv},     {"cpa", &hp.Cpa},       {"cpv", &hp.Cpv},
+        {"vusv", &hp.Vu_sv},    {"rsys", &hp.Rsys},   {"rsv", &hp.Rsv},       {"rpul", &hp.Rpul},
+        {"rpv", &hp.Rpv},       {"rmv", &hp.Rmv},     {"rtv", &hp.Rtv},       {"vstress", &hp.venousStressed},
+        {"zao", &hp.Zao},       {"zpa", &hp.Zpa},     {"lav", &hp.Lav},       {"lpv", &hp.Lpv}};
     bool found = false;
     for (const auto& e : table)
-      if (k == e.name) { *e.ref = val; found = true; }
-    if (!found) { std::fprintf(stderr, "Parametro desconhecido: %s\n", k.c_str()); return 2; }
+      if (k == e.name) {
+        *e.ref = val;
+        found = true;
+      }
+    if (!found) {
+      std::fprintf(stderr, "Parametro desconhecido: %s\n", k.c_str());
+      return 2;
+    }
   }
   sim.modelMutable().setParams(hp);
   sim.modelMutable().reset();
   sim.setParams(p);
   sim.setRecordEvents(true);
-  sim.settle(12.0);   // regime permanente
+  sim.settle(12.0);  // regime permanente
   sim.advance(seconds);
 
   const Vitals& v = sim.vitals();
-  std::printf("Ritmo: %s | Valva: %s (gravidade %.2f)\n", rhythmInfo(p.rhythm).name,
-              valveConditionInfo(p.valve).name, p.valveSeverity);
+  std::printf("Ritmo: %s | Valva: %s (gravidade %.2f)\n", rhythmInfo(p.rhythm).name, valveConditionInfo(p.valve).name,
+              p.valveSeverity);
   std::printf("FC %.0f bpm | PA %.0f/%.0f (PAM %.0f) mmHg | DC %.2f L/min | VS %.0f mL | FE %.0f%%\n", v.heartRate,
               v.systolic, v.diastolic, v.meanArterial, v.cardiacOutput, v.strokeVolume, v.ejectionFraction);
   std::printf("VDF %.0f mL | VSF %.0f mL | PVC %.1f | PAP media %.1f | PAE media %.1f mmHg\n", v.edv, v.esv, v.cvp,

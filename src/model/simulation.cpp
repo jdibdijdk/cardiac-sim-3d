@@ -111,7 +111,7 @@ void Simulation::stepOnce(bool record) {
   // 2) Mecânica.
   drive_ = computeDrive(t_);
   if (params_.rhythm == Rhythm::VentricularFibrillation) {
-    drive_.lv += 0.03 * xorshift01(noiseState_);
+    drive_.lv += 0.004 * xorshift01(noiseState_);
     drive_.rv = drive_.lv;
   }
   model_.step(kStepDt, drive_);
@@ -128,7 +128,8 @@ void Simulation::stepOnce(bool record) {
   const double k = 1.0 - std::exp(-kStepDt / 0.012);
   const double target[kValveCount] = {snap_.Qmv > 8.0 ? 1.0 : 0.0, snap_.Qav > 8.0 ? 1.0 : 0.0,
                                       snap_.Qtv > 8.0 ? 1.0 : 0.0, snap_.Qpv > 8.0 ? 1.0 : 0.0};
-  for (int i = 0; i < kValveCount; ++i) valveOpen_[static_cast<std::size_t>(i)] += k * (target[i] - valveOpen_[static_cast<std::size_t>(i)]);
+  for (int i = 0; i < kValveCount; ++i)
+    valveOpen_[static_cast<std::size_t>(i)] += k * (target[i] - valveOpen_[static_cast<std::size_t>(i)]);
 
   const double lp = kStepDt / 2.0;  // filtro passa-baixa (τ = 2 s) para pressões médias
   meanPao_ += lp * (snap_.Pao - meanPao_);
@@ -235,7 +236,8 @@ const ElectricalState& Simulation::electrical() const {
   e.ventWide = lastWide_;
   e.atrialApd = 0.26;
   e.ventApd = 0.20 + 0.45 * ventAct_[0].fall;
-  e.atrialChaos = params_.rhythm == Rhythm::AtrialFibrillation || params_.rhythm == Rhythm::VentricularFibrillation ? 1.0 : 0.0;
+  e.atrialChaos =
+      params_.rhythm == Rhythm::AtrialFibrillation || params_.rhythm == Rhythm::VentricularFibrillation ? 1.0 : 0.0;
   e.ventChaos = params_.rhythm == Rhythm::VentricularFibrillation ? 1.0 : 0.0;
   return e;
 }

@@ -531,7 +531,11 @@ void drawPvLoops(const Simulation& sim, float height) {
           const double x = std::max(v - c.V0, 0.0);
           vx.push_back(static_cast<float>(v));
           pes.push_back(static_cast<float>(c.Ees * contr * x));
-          ped.push_back(static_cast<float>(c.P0 * (std::exp(std::min(c.lambda * x, 6.0)) - 1.0)));
+          // mesma curva do modelo: exponencial até a = 6 e continuação linear (pericárdio)
+          const double a = c.lambda * x;
+          const double passive =
+              a < 6.0 ? c.P0 * (std::exp(a) - 1.0) : c.P0 * (std::exp(6.0) - 1.0 + std::exp(6.0) * (a - 6.0));
+          ped.push_back(static_cast<float>(passive));
         }
         ImPlot::SetNextLineStyle(ImVec4(0.60f, 0.60f, 0.65f, 0.7f), 1.2f);
         ImPlot::PlotLine("ESPVR", vx.data(), pes.data(), static_cast<int>(vx.size()));

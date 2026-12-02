@@ -17,7 +17,7 @@ SceneState defaultScene() {
 }
 }  // namespace
 
-TEST_CASE("Partículas: posições finitas e dentro da região do coração", "[particulas]") {
+TEST_CASE("Particulas: posicoes finitas e dentro da regiao do coracao", "[particulas]") {
   Anatomy a;
   FlowParticles fp(a, 1200);
   Simulation sim;
@@ -39,7 +39,7 @@ TEST_CASE("Partículas: posições finitas e dentro da região do coração", "[
   }
 }
 
-TEST_CASE("Partículas: o sangue circula (as partículas se movem com o fluxo)", "[particulas]") {
+TEST_CASE("Particulas: o sangue circula (as particulas se movem com o fluxo)", "[particulas]") {
   Anatomy a;
   FlowParticles fp(a, 1200);
   Simulation sim;
@@ -59,7 +59,7 @@ TEST_CASE("Partículas: o sangue circula (as partículas se movem com o fluxo)",
   CHECK(moved / static_cast<double>(before.size()) > 1.0);  // deslocamento médio de alguns cm em 4 s
 }
 
-TEST_CASE("Partículas: na fibrilação ventricular o fluxo cessa", "[particulas]") {
+TEST_CASE("Particulas: na fibrilacao ventricular o fluxo cessa", "[particulas]") {
   Anatomy a;
   FlowParticles fp(a, 1200);
   Simulation sim;

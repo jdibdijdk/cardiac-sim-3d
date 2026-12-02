@@ -13,7 +13,7 @@
 using namespace cardiac;
 using glm::vec3;
 
-TEST_CASE("Anatomia: câmaras, parede e exterior têm sinais coerentes", "[geometria]") {
+TEST_CASE("Anatomia: camaras, parede e exterior tem sinais coerentes", "[geometria]") {
   Anatomy a;
   // Centros das câmaras estão dentro das cavidades (fora do tecido).
   for (Structure s : {Structure::LeftVentricle, Structure::LeftAtrium, Structure::RightAtrium}) {
@@ -34,7 +34,7 @@ TEST_CASE("Anatomia: câmaras, parede e exterior têm sinais coerentes", "[geome
   CHECK(a.outer(vec3(0, 1.5f, -0.5f)) < 0.0f);
 }
 
-TEST_CASE("Anatomia: seleção por proximidade identifica a estrutura correta", "[geometria]") {
+TEST_CASE("Anatomia: selecao por proximidade identifica a estrutura correta", "[geometria]") {
   Anatomy a;
   CHECK(a.nearestCavity(a.chamberCenter(Structure::LeftVentricle)) == Structure::LeftVentricle);
   CHECK(a.nearestCavity(a.chamberCenter(Structure::LeftAtrium)) == Structure::LeftAtrium);
@@ -47,7 +47,7 @@ TEST_CASE("Anatomia: seleção por proximidade identifica a estrutura correta", 
   CHECK(paths.pulmonaryVeins.size() == 4);
 }
 
-TEST_CASE("Anatomia: valvas estão nas junções entre câmaras", "[geometria]") {
+TEST_CASE("Anatomia: valvas estao nas juncoes entre camaras", "[geometria]") {
   Anatomy a;
   for (int v = 0; v < kValveCount; ++v) {
     const ValveAnchor& va = a.valves()[static_cast<std::size_t>(v)];
@@ -99,7 +99,7 @@ TEST_CASE("Surface nets gera uma esfera fechada com o volume correto", "[geometr
   for (const auto& p : m.positions) CHECK(std::abs(glm::length(p) - radius) < 0.05f);
 }
 
-TEST_CASE("Malha do coração: fechada, finita e com atributos válidos", "[geometria][malha]") {
+TEST_CASE("Malha do coracao: fechada, finita e com atributos validos", "[geometria][malha]") {
   Anatomy a;
   HeartMeshOptions opt;
   opt.cell = 0.16f;  // grosseira para manter o teste rápido

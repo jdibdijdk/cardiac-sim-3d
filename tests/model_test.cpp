@@ -61,7 +61,7 @@ std::vector<double> ventricularTimes(const Simulation& s) {
 
 }  // namespace
 
-TEST_CASE("Catálogo: ritmos e valvas têm informações consistentes", "[catalogo]") {
+TEST_CASE("Catalogo: ritmos e valvas tem informacoes consistentes", "[catalogo]") {
   for (int i = 0; i < static_cast<int>(Rhythm::Count); ++i) {
     const auto& info = rhythmInfo(static_cast<Rhythm>(i));
     REQUIRE(static_cast<int>(info.id) == i);
@@ -77,7 +77,7 @@ TEST_CASE("Catálogo: ritmos e valvas têm informações consistentes", "[catalo
   REQUIRE(d.regurgitation[static_cast<std::size_t>(Valve::Aortic)] == 0.0);
 }
 
-TEST_CASE("Ritmo sinusal normal produz hemodinâmica fisiológica", "[hemodinamica]") {
+TEST_CASE("Ritmo sinusal normal produz hemodinamica fisiologica", "[hemodinamica]") {
   auto sim = makeSim({});
   sim.advance(10.0);
   const Vitals& v = sim.vitals();
@@ -99,14 +99,14 @@ TEST_CASE("Ritmo sinusal normal produz hemodinâmica fisiológica", "[hemodinami
   CHECK_FALSE(v.circulatoryArrest);
 }
 
-TEST_CASE("O volume total de sangue é conservado", "[hemodinamica]") {
+TEST_CASE("O volume total de sangue e conservado", "[hemodinamica]") {
   auto sim = makeSim({});
   const double before = sim.model().totalVolume();
   sim.advance(8.0);
   REQUIRE_THAT(sim.model().totalVolume(), WithinAbs(before, 1e-6));
 }
 
-TEST_CASE("A simulação é determinística para a mesma semente", "[hemodinamica]") {
+TEST_CASE("A simulacao e deterministica para a mesma semente", "[hemodinamica]") {
   SimParams p;
   p.rhythm = Rhythm::AtrialFibrillation;
   auto a = makeSim(p);
@@ -117,7 +117,7 @@ TEST_CASE("A simulação é determinística para a mesma semente", "[hemodinamic
   REQUIRE(a.vitals().cardiacOutput == b.vitals().cardiacOutput);
 }
 
-TEST_CASE("Lei de Frank-Starling: mais pré-carga aumenta VDF e volume sistólico", "[hemodinamica]") {
+TEST_CASE("Lei de Frank-Starling: mais pre-carga aumenta VDF e volume sistolico", "[hemodinamica]") {
   SimParams low;
   low.preload = 0.8;
   SimParams high;
@@ -130,7 +130,7 @@ TEST_CASE("Lei de Frank-Starling: mais pré-carga aumenta VDF e volume sistólic
   CHECK(b.vitals().strokeVolume > a.vitals().strokeVolume);
 }
 
-TEST_CASE("Maior contratilidade eleva a fração de ejeção", "[hemodinamica]") {
+TEST_CASE("Maior contratilidade eleva a fracao de ejecao", "[hemodinamica]") {
   SimParams weak;
   weak.contractility = 0.6;
   SimParams strong;
@@ -142,7 +142,7 @@ TEST_CASE("Maior contratilidade eleva a fração de ejeção", "[hemodinamica]")
   CHECK(b.vitals().ejectionFraction > a.vitals().ejectionFraction + 8.0);
 }
 
-TEST_CASE("Taquicardia sinusal reduz enchimento e volume sistólico; bradicardia aumenta", "[ritmo]") {
+TEST_CASE("Taquicardia sinusal reduz enchimento e volume sistolico; bradicardia aumenta", "[ritmo]") {
   SimParams t;
   t.rhythm = Rhythm::SinusTachycardia;
   SimParams b;
@@ -184,7 +184,7 @@ TEST_CASE("ECG: lei de Einthoven e polaridades esperadas", "[ecg]") {
   CHECK(minII > -0.3);   // sem inversões grandes em DII
 }
 
-TEST_CASE("BAV de 1º grau: PR prolongado e todos os P conduzem", "[ritmo]") {
+TEST_CASE("BAV de 1o grau: PR prolongado e todos os P conduzem", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::AvBlock1;
   auto sim = makeSim(p, 5.0, true);
@@ -200,7 +200,7 @@ TEST_CASE("BAV de 1º grau: PR prolongado e todos os P conduzem", "[ritmo]") {
   }
 }
 
-TEST_CASE("BAV 2º grau tipo I (Wenckebach): PR cresce até uma onda P bloqueada", "[ritmo]") {
+TEST_CASE("BAV 2o grau tipo I (Wenckebach): PR cresce ate uma onda P bloqueada", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::AvBlock2Type1;
   auto sim = makeSim(p, 5.0, true);
@@ -229,7 +229,7 @@ TEST_CASE("BAV 2º grau tipo I (Wenckebach): PR cresce até uma onda P bloqueada
   CHECK(*std::min_element(pr.begin(), pr.end()) < 0.20);
 }
 
-TEST_CASE("BAV 2º grau tipo II (Mobitz II): PR fixo com falhas súbitas", "[ritmo]") {
+TEST_CASE("BAV 2o grau tipo II (Mobitz II): PR fixo com falhas subitas", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::AvBlock2Type2;
   auto sim = makeSim(p, 5.0, true);
@@ -245,7 +245,7 @@ TEST_CASE("BAV 2º grau tipo II (Mobitz II): PR fixo com falhas súbitas", "[rit
   }
 }
 
-TEST_CASE("BAV total: átrios e ventrículos dissociados com escape ventricular lento", "[ritmo]") {
+TEST_CASE("BAV total: atrios e ventriculos dissociados com escape ventricular lento", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::AvBlock3;
   auto sim = makeSim(p, 5.0, true);
@@ -256,7 +256,7 @@ TEST_CASE("BAV total: átrios e ventrículos dissociados com escape ventricular 
   CHECK(sim.vitals().cardiacOutput < 4.0);
 }
 
-TEST_CASE("Fibrilação atrial: sem ondas P, resposta ventricular irregular", "[ritmo]") {
+TEST_CASE("Fibrilacao atrial: sem ondas P, resposta ventricular irregular", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::AtrialFibrillation;
   auto sim = makeSim(p, 5.0, true);
@@ -275,7 +275,7 @@ TEST_CASE("Fibrilação atrial: sem ondas P, resposta ventricular irregular", "[
   for (const auto& e : sim.ventricularEvents()) CHECK_FALSE(e.wide);
 }
 
-TEST_CASE("Taquicardia ventricular: QRS largo rápido e queda do débito", "[ritmo]") {
+TEST_CASE("Taquicardia ventricular: QRS largo rapido e queda do debito", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::VentricularTachycardia;
   auto sim = makeSim(p, 5.0, true);
@@ -290,7 +290,7 @@ TEST_CASE("Taquicardia ventricular: QRS largo rápido e queda do débito", "[rit
   CHECK(sim.vitals().meanArterial < normal.vitals().meanArterial);
 }
 
-TEST_CASE("Fibrilação ventricular: parada circulatória e equalização de pressões", "[ritmo]") {
+TEST_CASE("Fibrilacao ventricular: parada circulatoria e equalizacao de pressoes", "[ritmo]") {
   SimParams p;
   p.rhythm = Rhythm::VentricularFibrillation;
   auto sim = makeSim(p, 3.0, true);
@@ -310,7 +310,7 @@ TEST_CASE("Fibrilação ventricular: parada circulatória e equalização de pre
   CHECK(mx - mn > 0.3f);
 }
 
-TEST_CASE("Estenose aórtica: gradiente sistólico VE-aorta e pressão de pulso baixa", "[valvas]") {
+TEST_CASE("Estenose aortica: gradiente sistolico VE-aorta e pressao de pulso baixa", "[valvas]") {
   SimParams p;
   p.valve = ValveCondition::AorticStenosis;
   p.valveSeverity = 0.8;
@@ -323,7 +323,7 @@ TEST_CASE("Estenose aórtica: gradiente sistólico VE-aorta e pressão de pulso 
   CHECK(s.aoMax - s.aoMin < n.aoMax - n.aoMin);  // pulso "parvus"
 }
 
-TEST_CASE("Insuficiência aórtica: pressão de pulso ampla e VE dilatado", "[valvas]") {
+TEST_CASE("Insuficiencia aortica: pressao de pulso ampla e VE dilatado", "[valvas]") {
   SimParams p;
   p.valve = ValveCondition::AorticRegurgitation;
   p.valveSeverity = 0.8;
@@ -337,7 +337,7 @@ TEST_CASE("Insuficiência aórtica: pressão de pulso ampla e VE dilatado", "[va
   CHECK(sim.vitals().strokeVolume < normal.vitals().strokeVolume);  // fluxo efetivo menor
 }
 
-TEST_CASE("Insuficiência mitral: onda v no átrio esquerdo e fração de ejeção alta", "[valvas]") {
+TEST_CASE("Insuficiencia mitral: onda v no atrio esquerdo e fracao de ejecao alta", "[valvas]") {
   SimParams p;
   p.valve = ValveCondition::MitralRegurgitation;
   p.valveSeverity = 0.8;
@@ -350,7 +350,7 @@ TEST_CASE("Insuficiência mitral: onda v no átrio esquerdo e fração de ejeç�
   CHECK(sim.vitals().strokeVolume < normal.vitals().strokeVolume);
 }
 
-TEST_CASE("Estenose mitral: átrio esquerdo e pressão pulmonar elevados", "[valvas]") {
+TEST_CASE("Estenose mitral: atrio esquerdo e pressao pulmonar elevados", "[valvas]") {
   SimParams p;
   p.valve = ValveCondition::MitralStenosis;
   p.valveSeverity = 0.8;
@@ -363,7 +363,7 @@ TEST_CASE("Estenose mitral: átrio esquerdo e pressão pulmonar elevados", "[val
   CHECK(sim.vitals().edv < normal.vitals().edv);
 }
 
-TEST_CASE("Estenose pulmonar e insuficiência tricúspide afetam o coração direito", "[valvas]") {
+TEST_CASE("Estenose pulmonar e insuficiencia tricuspide afetam o coracao direito", "[valvas]") {
   SimParams ps;
   ps.valve = ValveCondition::PulmonaryStenosis;
   ps.valveSeverity = 0.8;
@@ -382,7 +382,7 @@ TEST_CASE("Estenose pulmonar e insuficiência tricúspide afetam o coração dir
   CHECK(tr.vitals().cvp > normal.vitals().cvp);
 }
 
-TEST_CASE("Mudança de ritmo em tempo de execução não quebra o modelo", "[ritmo]") {
+TEST_CASE("Mudanca de ritmo em tempo de execucao nao quebra o modelo", "[ritmo]") {
   Simulation sim;
   for (int r = 0; r < static_cast<int>(Rhythm::Count); ++r) {
     SimParams p;

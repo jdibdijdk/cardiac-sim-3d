@@ -24,9 +24,7 @@
     {
       "name": "windows-msvc",
       "inherits": "base",
-      "displayName": "Windows (Visual Studio 2022)",
-      "generator": "Visual Studio 17 2022",
-      "architecture": "x64",
+      "displayName": "Windows (Visual Studio mais recente instalado)",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
     },
     {

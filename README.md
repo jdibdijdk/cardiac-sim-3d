@@ -45,7 +45,7 @@ Requisitos: compilador C++20 (MSVC 2022, GCC 11+ ou Clang 14+), **CMake 3.21+**,
 As dependências (SDL2, Dear ImGui, ImPlot, GLM, Catch2) são baixadas automaticamente pelo CMake; o SDL2 do sistema é
 usado se existir.
 
-### Windows (Visual Studio 2022)
+### Windows (Visual Studio 2022 ou mais recente)
 
 ```powershell
 cmake --preset windows-msvc
